@@ -13,7 +13,7 @@ This repository contains a static HTML version of Jongwoo Seo's personal website
 - `index.html` — home page
 - `credentials.html` — public-facing credentials page
 - `assets/profile.webp` — profile photograph
-- `private-records/` — supporting research, employment, education, and English-proficiency records
+- `assets/records/` — supporting research, employment, education, and English-proficiency records
 
 The user has designated the records in this repository for public display on the Credentials page. Once GitHub Pages is enabled, each record is directly accessible from that page.
 
