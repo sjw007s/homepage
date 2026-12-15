@@ -1,0 +1,48 @@
+name: Import public records
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-public-records.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-records:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Download user-provided records
+        run: |
+          mkdir -p assets private-records/research-projects private-records/employment private-records/testing private-records/education
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "assets/profile.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-e5fc-81f9-b2c7-6b909afc1a27/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T13%3A59%3A36Z&ske=2026-12-16T13%3A59%3A36Z&sks=b&skv=2026-06-06&sig=GT8cuDS8elqnCWcPv50gBvoDlOQNxYE0QHiZA9Tlt80%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/research-projects/kyung-hee-pacen-2025.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-fa08-81f9-b2fe-4af355e748f9/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T09%3A36%3A04Z&ske=2026-12-16T09%3A36%3A04Z&sks=b&skv=2026-06-06&sig=1zfMGh7Y3qfVXh77tZF0tClH%2BqltD74MXzB8av9DAfc%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/research-projects/kyung-hee-living-kidney-2026-q1.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-6e00-81f9-85d0-b89e887d45be/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A25%3A40Z&ske=2026-12-16T04%3A25%3A40Z&sks=b&skv=2026-06-06&sig=gvMvlcHFNq5B2FjPnEbcR8ruu48WtaXMLTQBGVDRSdA%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/research-projects/kyung-hee-living-kidney-2026-q2.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-3714-81f9-8efa-de7f40259c35/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T11%3A55%3A17Z&ske=2026-12-16T11%3A55%3A17Z&sks=b&skv=2026-06-06&sig=hMY6VGcUFXujioudbicI6r1WHkjFxHUPiDvnRh2Roy8%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/employment/ibs-employment-2021-2023.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-ca50-81f9-87ac-7fa4656268bd/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A35%3A06Z&ske=2026-12-16T04%3A35%3A06Z&sks=b&skv=2026-06-06&sig=DILY4gTkeREtvOyQD/YLwVjfzP%2B2FAhj3B6c475WGV4%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/testing/toefl-score-report-2024.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-8898-81f9-ab29-aebefb29f60d/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A22%3A51Z&ske=2026-12-16T04%3A22%3A51Z&sks=b&skv=2026-06-06&sig=85eu0M1WBIz61uo%2BIsomLuG1T3qiZDzOzNheuoKOiGA%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/employment/hanyang-university-2023-2024.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-6dd4-81f9-bf38-1e5297583dc7/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A31%3A27Z&ske=2026-12-16T04%3A31%3A27Z&sks=b&skv=2026-06-06&sig=YPpqnzU6zR20mF3PwF966y/U8rSkNGALq6/4dNjER5s%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/employment/gist-2020-2021.webp" 'https://sdmntpreastus3.oaiusercontent.com/files/00000000-5dcc-8212-abd2-f1f8d00779b8/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A23%3A41Z&ske=2026-12-16T04%3A23%3A41Z&sks=b&skv=2026-06-06&sig=HXzDzN7KCJjNhWsw4nOhzYNgRgWihTAK0pVx/W84%2Buk%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/employment/kaist-2019-2020.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-5be4-81f9-a84d-725b029981a5/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A24%3A45Z&ske=2026-12-16T04%3A24%3A45Z&sks=b&skv=2026-06-06&sig=fAV1zW%2B7K11Vy4jwlN2wSLCyhP4Ud9sdaXvimN/f/T0%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/education/korea-university-bachelors-transcript-page-1.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-9258-81f9-a2f7-54d4411845f0/raw?se=2026-12-15T19%3A05%3A25Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A34%3A33Z&ske=2026-12-16T04%3A34%3A33Z&sks=b&skv=2026-06-06&sig=TNO0NrfsXaDc3So0VDr5Np202goyj9J6a0JHBXAPvAo%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/education/korea-university-masters-transcript.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-1278-81f9-b4f0-c78e267603db/raw?se=2026-12-15T19%3A05%3A26Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A39%3A04Z&ske=2026-12-16T04%3A39%3A04Z&sks=b&skv=2026-06-06&sig=A9dj7M0c2C2IYTU4ISRC2fd3fXfPCj3r72GNwxnn1dI%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/education/korea-university-bachelors-transcript-page-2.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-f810-81f9-9434-4487ea08beb3/raw?se=2026-12-15T19%3A05%3A26Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T12%3A58%3A28Z&ske=2026-12-16T12%3A58%3A28Z&sks=b&skv=2026-06-06&sig=VYR3iOMoToWXL6bf%2BDdQ3Up690abyO/jxyo/6rU0qvg%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/education/korea-university-masters-degree.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-5478-81f9-b64f-b96aa05f612e/raw?se=2026-12-15T19%3A05%3A26Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A29%3A29Z&ske=2026-12-16T04%3A29%3A29Z&sks=b&skv=2026-06-06&sig=jbMQXwLFxJO9epKqrCAgRI0FrVbEK4YDja9ecdlujAE%3D'
+          curl --fail --location --retry 3 --retry-all-errors --silent --show-error --output "private-records/education/korea-university-bachelors-degree.webp" 'https://sdmntpreastus.oaiusercontent.com/files/00000000-fdfc-81f9-962a-5257ce656383/raw?se=2026-12-15T19%3A05%3A26Z&sp=r&sv=2026-06-06&sr=b&scid=ab02ead2-cf7a-41af-abf1-4c67615b06de&skoid=e96cf01c-9c0f-4e27-b41e-0f2e435e6532&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-15T04%3A35%3A04Z&ske=2026-12-16T04%3A35%3A04Z&sks=b&skv=2026-06-06&sig=DREKwT2gd6Sn2tQdh/dyXMnJaANpFJqSsnjXq2LS0F4%3D'
+          find assets private-records -type f -print0 | while IFS= read -r -d '' file; do
+            file --mime-type -b "$file" | grep -q '^image/'
+          done
+
+      - name: Commit records to this repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets private-records
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Add profile and public credential records"
+          git push
