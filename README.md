@@ -1,6 +1,19 @@
 # Jongwoo Seo — Homepage
 
-This repository contains a static HTML version of Jongwoo Seo's personal website.
+This repository contains a buildless static HTML version of Jongwoo Seo's personal website.
+
+## Pages
+
+- `index.html` — Home
+- `work-experience.html` — Research participation and professional experience
+- `education.html` — Academic records and English proficiency
+- `styles.css` — Shared styling for every page
+
+## Asset organization
+
+- `assets/profile.jpg`
+- `assets/work-experience/`
+- `assets/education/`
 
 ## Current status
 
@@ -8,19 +21,12 @@ This repository contains a static HTML version of Jongwoo Seo's personal website
 - GitHub Pages: not enabled
 - Public website: not yet published
 
-## Content
+## Preview locally
 
-- `index.html` — home page
-- `credentials.html` — public-facing credentials page
-- `assets/profile.webp` — profile photograph
-- `assets/records/` — supporting research, employment, education, and English-proficiency records
-
-The user has designated the records in this repository for public display on the Credentials page. Once GitHub Pages is enabled, each record is directly accessible from that page.
+Download the repository ZIP, unzip it, then open `index.html` in a browser. Use the menu to navigate to the other pages.
 
 ## Publish later
 
 1. Make the repository public if using the free GitHub Pages plan.
 2. In **Settings → Pages**, choose **Deploy from a branch**.
 3. Select the `main` branch and `/ (root)`, then save.
-
-The site is buildless: no server or build tools are required.
