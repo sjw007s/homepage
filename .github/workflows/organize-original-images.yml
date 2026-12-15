@@ -1,0 +1,45 @@
+name: Organize original public images
+
+on:
+  push:
+    paths:
+      - ".github/workflows/organize-original-images.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  organize-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Move original files and remove duplicate copies
+        run: |
+          mkdir -p assets/work-experience/research-projects assets/work-experience/employment assets/education
+
+          git mv 'unnamed.jpg' assets/profile.jpg
+          git mv '경희_2025_공개용.png' assets/work-experience/research-projects/kyung-hee-pacen-2025.png
+          git mv '경희_2026_공개용_1.png' assets/work-experience/research-projects/kyung-hee-living-kidney-2026-q1.png
+          git mv '경희_2026_공개용_2.png' assets/work-experience/research-projects/kyung-hee-living-kidney-2026-q2.png
+
+          git mv 'unnamed (1).jpg' assets/work-experience/employment/ibs-employment-2021-2023.jpg
+          git mv 'unnamed (1).png' assets/work-experience/employment/hanyang-university-2023-2024.png
+          git mv 'unnamed (2).png' assets/work-experience/employment/gist-2020-2021.png
+          git mv 'unnamed (3).png' assets/work-experience/employment/kaist-2019-2020.png
+
+          git mv 'unnamed.png' assets/education/toefl-score-report-2024.png
+          git mv 'unnamed (4).png' assets/education/korea-university-bachelors-transcript-page-1.png
+          git mv 'unnamed (5).png' assets/education/korea-university-masters-transcript.png
+          git mv 'unnamed (6).png' assets/education/korea-university-bachelors-transcript-page-2.png
+          git mv 'unnamed (7).png' assets/education/korea-university-masters-degree.png
+          git mv 'unnamed (8).png' assets/education/korea-university-bachelors-degree.png
+
+          git rm -r assets/records assets/profile.webp
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Organize original images into site assets"
+          git push
