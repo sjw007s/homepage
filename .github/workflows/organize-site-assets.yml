@@ -1,0 +1,28 @@
+name: Organize site assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/organize-site-assets.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  organize-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Move public records under assets
+        run: |
+          git mv private-records assets/records
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Organize public records under assets"
+          git push
