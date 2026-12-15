@@ -144,6 +144,56 @@ p { margin: 0 0 23px; }
   font-size: 1.12rem;
 }
 
+
+.education-overview {
+  margin: 0 0 58px;
+}
+
+.education-overview h2 {
+  margin: 0 0 21px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.education-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.education-entry {
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr);
+  gap: 26px;
+  padding: 22px 24px;
+}
+
+.education-entry + .education-entry { border-top: 1px solid var(--line); }
+
+.education-years {
+  color: var(--blue);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.education-entry h3 {
+  margin: 0 0 3px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.education-entry p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
 .career-overview {
   margin: 0 0 58px;
 }
@@ -377,6 +427,12 @@ footer {
   .portrait { width: min(280px, 100%); }
 
   .career-summary { grid-template-columns: 1fr; }
+
+  .education-entry {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 20px;
+  }
 
   .career-stat { min-height: 0; padding: 20px; }
 
