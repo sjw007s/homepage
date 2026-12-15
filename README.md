@@ -1,13 +1,19 @@
 # Jongwoo Seo — Homepage
 
+> This entire website was built with AI.
+
 This repository contains a buildless static HTML version of Jongwoo Seo's personal website.
 
 ## Pages
 
 - `index.html` — Home
-- `work-experience.html` — Research participation and professional experience
+- `work-experience.html` — Career timeline and official work-experience records
 - `education.html` — Academic records and English proficiency
 - `styles.css` — Shared styling for every page
+
+## Latest CV
+
+The Home page links directly to the current CV in Google Drive. To update the CV without changing the website link, replace the existing PDF as a new Google Drive version rather than uploading a separate file. The file URL remains the same while visitors see the newest version.
 
 ## Asset organization
 
