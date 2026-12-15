@@ -19,7 +19,7 @@ jobs:
       - name: Download the original profile image
         run: |
           mkdir -p assets
-          curl --fail --location --retry 3 --output assets/profile.jpg 'https://sites.google.com/sitesv-images-rt/APXyLQd0AolXokwLe92VD-ET4ncjeEAw4k_7uyeJMg320QPJtR-0Nf14Od9w52xHdK2Yi9fBvE05SfqvAQfqd5sb7vsKOL80-ZDt9LtOURdlIzSOHUdZ0PXbzV8Jsj-KtfdsHugc1Dwe1PAj-X21To4tuhvzyCNfO0o4wIpSpSAwKmmNE4jweT1yvIFbRiclFcxCgkPZEyJxBXOdjpU0I_BXC0QDIwBKPGXmIE-4IMQxWN4%3Dw1280'
+          curl --fail --location --retry 3             --user-agent 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'             --referer 'https://sites.google.com/view/jongwooseo/home'             --output assets/profile.jpg             'https://sites.google.com/sitesv-images-rt/APXyLQd0AolXokwLe92VD-ET4ncjeEAw4k_7uyeJMg320QPJtR-0Nf14Od9w52xHdK2Yi9fBvE05SfqvAQfqd5sb7vsKOL80-ZDt9LtOURdlIzSOHUdZ0PXbzV8Jsj-KtfdsHugc1Dwe1PAj-X21To4tuhvzyCNfO0o4wIpSpSAwKmmNE4jweT1yvIFbRiclFcxCgkPZEyJxBXOdjpU0I_BXC0QDIwBKPGXmIE-4IMQxWN4%3Dw1280'
           file --mime-type -b assets/profile.jpg | grep -E '^image/'
 
       - name: Commit the image to this repository
