@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Personal website of Jongwoo Seo."
+    />
+    <title>Jongwoo Seo</title>
+    <style>
+      :root {
+        --ink: #202124;
+        --muted: #5f6368;
+        --line: #dadce0;
+        --blue: #1a73e8;
+        --page: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--page);
+      }
+
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      a:hover,
+      a:focus-visible {
+        text-decoration: underline;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 72px;
+        padding: 0 5vw;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .site-name {
+        color: var(--ink);
+        font-size: 1.25rem;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      nav a {
+        display: inline-block;
+        padding: 24px 0 20px;
+        color: var(--ink);
+        font-size: 0.9rem;
+        border-bottom: 3px solid var(--blue);
+      }
+
+      main {
+        width: min(920px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 76px 0 96px;
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        align-items: start;
+        gap: 56px;
+      }
+
+      .portrait {
+        display: block;
+        width: 280px;
+        aspect-ratio: 1;
+        object-fit: cover;
+        background: #f1f3f4;
+      }
+
+      h1 {
+        margin: -0.15em 0 25px;
+        font-size: clamp(2.25rem, 5vw, 3.6rem);
+        font-weight: 400;
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+      }
+
+      p {
+        margin: 0 0 23px;
+      }
+
+      .lead {
+        max-width: 540px;
+        font-size: 1.18rem;
+      }
+
+      .identity,
+      .contact {
+        color: var(--muted);
+      }
+
+      .contact {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 650px) {
+        .site-header {
+          padding: 0 24px;
+        }
+
+        main {
+          width: min(100% - 40px, 520px);
+          padding: 48px 0 64px;
+        }
+
+        .intro {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .portrait {
+          width: min(280px, 100%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="./">Jongwoo Seo</a>
+      <nav aria-label="Primary navigation">
+        <a href="./" aria-current="page">Home</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <img
+          class="portrait"
+          src="https://sites.google.com/sitesv-images-rt/APXyLQd0AolXokwLe92VD-ET4ncjeEAw4k_7uyeJMg320QPJtR-0Nf14Od9w52xHdK2Yi9fBvE05SfqvAQfqd5sb7vsKOL80-ZDt9LtOURdlIzSOHUdZ0PXbzV8Jsj-KtfdsHugc1Dwe1PAj-X21To4tuhvzyCNfO0o4wIpSpSAwKmmNE4jweT1yvIFbRiclFcxCgkPZEyJxBXOdjpU0I_BXC0QDIwBKPGXmIE-4IMQxWN4%3Dw1280"
+          alt="Portrait of Jongwoo Seo"
+        />
+        <div>
+          <h1 id="page-title">Jongwoo Seo</h1>
+          <p class="lead">
+            I am seeking academic positions and industry opportunities. Please
+            contact me by email.
+          </p>
+          <p class="identity">Jongwoo Seo, South Korea, 1992</p>
+          <p class="contact">
+            Email:
+            <a href="mailto:sjw007s@korea.ac.kr">sjw007s@korea.ac.kr</a>
+            &nbsp;or&nbsp;
+            <a href="mailto:jongw92@gmail.com">jongw92@gmail.com</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
