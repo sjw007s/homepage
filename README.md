@@ -7,6 +7,7 @@ This repository contains a buildless static HTML version of Jongwoo Seo's person
 ## Pages
 
 - `index.html` — Home
+- `publications.html` — Publications grouped by research area and author role
 - `work-experience.html` — Career timeline and official work-experience records
 - `education.html` — Academic records and English proficiency
 - `styles.css` — Shared styling for every page
