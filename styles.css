@@ -147,6 +147,41 @@ p { margin: 0 0 23px; }
 
 
 
+.publication-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(430px, 100%);
+  margin: 26px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.publication-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 17px 20px 18px;
+}
+
+.publication-stat + .publication-stat { border-left: 1px solid var(--line); }
+
+.publication-stat span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.publication-stat strong {
+  color: var(--ink);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
 .scholar-link {
   margin-top: 17px !important;
   font-size: 0.95rem !important;
@@ -536,6 +571,8 @@ footer {
   .publication-groups { grid-template-columns: 1fr; }
 
   .publication-group { padding: 20px 20px 5px; }
+
+  .publication-stat { padding: 15px 16px 16px; }
 
   .education-entry {
     grid-template-columns: 1fr;
