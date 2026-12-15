@@ -145,6 +145,107 @@ p { margin: 0 0 23px; }
 }
 
 
+
+.scholar-link {
+  margin-top: 17px !important;
+  font-size: 0.95rem !important;
+}
+
+.publication-category {
+  margin: 0 0 62px;
+}
+
+.publication-category-header {
+  margin-bottom: 22px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.publication-category h2 {
+  margin: 0 0 3px;
+  font-size: 1.32rem;
+  font-weight: 500;
+}
+
+.publication-category-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.publication-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.publication-group {
+  min-width: 0;
+  padding: 22px 24px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.publication-group h3 {
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: 0.79rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.publication-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.publication {
+  padding: 17px 0 19px;
+}
+
+.publication + .publication { border-top: 1px solid var(--line); }
+
+.publication-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.publication-authors,
+.publication-venue {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.publication-authors { color: var(--ink); }
+
+.publication-authors strong { font-weight: 700; }
+
+.author-role {
+  margin-left: 0.4rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.publication-venue {
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.empty-publications {
+  margin: 17px 0 19px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .education-overview {
   margin: 0 0 58px;
 }
@@ -409,11 +510,15 @@ footer {
 
   nav {
     width: 100%;
-    height: 44px;
-    gap: 15px;
+    height: auto;
+    min-height: 44px;
+    flex-wrap: wrap;
+    gap: 0 15px;
+    padding-top: 3px;
   }
 
   nav a {
+    min-height: 38px;
     font-size: 0.8rem;
     white-space: nowrap;
   }
@@ -426,7 +531,10 @@ footer {
 
   .portrait { width: min(280px, 100%); }
 
-  .career-summary { grid-template-columns: 1fr; }
+  .career-summary,
+  .publication-groups { grid-template-columns: 1fr; }
+
+  .publication-group { padding: 20px 20px 5px; }
 
   .education-entry {
     grid-template-columns: 1fr;
